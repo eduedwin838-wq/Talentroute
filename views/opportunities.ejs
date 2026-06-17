@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Opportunities - TalentRoute</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <%- include('_header') %>
+
+    <main>
+      <!-- PAGE HEADER -->
+      <section class="page-header">
+        <h1>Scholarship Opportunities</h1>
+        <p>Explore world-class sports scholarships and development programs</p>
+      </section>
+
+      <!-- SEARCH & FILTERS -->
+      <div class="container">
+        <div class="filter-section">
+          <div class="search-bar">
+            <input
+              type="text"
+              id="searchInput"
+              placeholder="Search opportunities by title or university..."
+            />
+            <button onclick="filterOpportunities()">Search</button>
+          </div>
+          <div class="filter-grid">
+            <div class="form-group">
+              <label for="locationFilter">Filter by Location:</label>
+              <select id="locationFilter" onchange="filterOpportunities()">
+                <option value="">All Locations</option>
+                <option value="Kenya">Kenya</option>
+                <option value="USA">USA</option>
+                <option value="UK">UK</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="typeFilter">Filter by Type:</label>
+              <select id="typeFilter" onchange="filterOpportunities()">
+                <option value="">All Types</option>
+                <option value="Full Scholarship">Full Scholarship</option>
+                <option value="Partial">Partial Support</option>
+                <option value="Development">Development Program</option>
+              </select>
+            </div>
+            <div style="display: flex; align-items: flex-end">
+              <button
+                onclick="resetFilters()"
+                style="
+                  width: 100%;
+                  padding: 12px;
+                  background-color: #666;
+                  color: #fff;
+                  border: none;
+                  border-radius: 5px;
+                  cursor: pointer;
+                  font-weight: 600;
+                "
+              >
+                Reset Filters
+              </button>
+            </div>
+          </div>
+        </div>
+
+        <!-- OPPORTUNITIES GRID -->
+        <div class="cards-grid">
+          <!-- JavaScript will populate this -->
+           <% opportunities.forEach(opportunities => { %>
+            <div class="card">
+              <div class="card-header">
+                <h3><%= opportunities.title %></h3>
+                <span class="badge"><%= opportunities.description %></span>
+                <form action="/opportunities/<%=opportunities.id %>/delete" method="POST">
+                               
+                                 <button type="submit">Delete opportunity</button>
+                            </form>
+
+              </div>
+              <div class="card-content">
+                <p><strong>University:</strong> <%= opportunities.university %></p>
+                <p><strong>Location:</strong> <%= opportunities.location %></p>
+                <p><strong>Description:</strong> <%= opportunities.description %></p>
+                <p><strong>Requirements:</strong> <%= opportunities.requirements %></p>
+                <a
+                  href="<%= opportunities.link %>"
+                  target="_blank"
+                  class="btn"
+                  style="margin-top: 15px; display: inline-block;"
+                  >Apply Now</a>
+              </div>
+            
+           <%}); %>
+
+        </div>
+        <div id="noResults" class="no-results" style="display: none">
+          <p>
+            No opportunities found matching your criteria. Try adjusting your
+            filters.
+          </p>
+        </div>
+      </div>
+    </main>
+
+    <footer>
+      <p>&copy; 2026 TalentRoute. All rights reserved.</p>
+      <p>Connecting athletic talent with opportunities worldwide</p>
+    </footer>
+  </body>
+</html>
